@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title th:text="|${registro == null ? 'Nova frente' : 'Editar frente'} · Mirante|">Nova frente · Mirante</title></head>
+<body>
+
+<main>
+    <h1 class="h3 mb-3" th:text="${registro == null ? 'Nova frente' : 'Editar frente'}">Nova frente</h1>
+    <div class="card">
+        <form class="card-body" method="post" th:object="${form}"
+              th:action="${registro == null} ? @{/admin/frentes/novo} : @{/admin/frentes/{id}/editar(id=${registro.publicId})}">
+            <div th:replace="~{shared/ui :: campo('nome', 'Nome', 'text')}"></div>
+            <div th:replace="~{shared/ui :: texto('descricao', 'Descrição')}"></div>
+
+            <div class="mb-3">
+                <label class="form-label" for="cor">Cor</label>
+                <input type="color" id="cor" class="form-control form-control-color" th:field="*{cor}"
+                       th:classappend="${#fields.hasErrors('cor')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{cor}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="padraoDiretorio">Padrão de diretório</label>
+                <input type="text" id="padraoDiretorio" class="form-control" th:field="*{padraoDiretorio}"
+                       maxlength="500" placeholder="/home/ana/projetos/loja" aria-describedby="padrao-ajuda"
+                       th:classappend="${#fields.hasErrors('padraoDiretorio')} ? 'is-invalid'">
+                <div id="padrao-ajuda" class="form-text">Sessões sem frente são associadas quando o diretório começa com este prefixo.</div>
+                <div class="invalid-feedback" th:errors="*{padraoDiretorio}"></div>
+            </div>
+            <div th:replace="~{shared/ui :: campo('ordem', 'Ordem', 'number')}"></div>
+            <th:block th:if="${registro == null}">
+                <div sec:authorize="hasAuthority('FRENTE_CRIAR')">
+                    <div th:replace="~{shared/ui :: botoes(@{/admin/frentes})}"></div>
+                </div>
+            </th:block>
+            <th:block th:if="${registro != null}">
+                <div sec:authorize="hasAuthority('FRENTE_EDITAR')">
+                    <div th:replace="~{shared/ui :: botoes(@{/admin/frentes})}"></div>
+                </div>
+            </th:block>
+        </form>
+    </div>
+
+</main>
+</body>
+</html>

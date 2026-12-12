@@ -1,0 +1,7 @@
+# Perfil de desenvolvimento: o banco vem do compose.yaml (spring-boot-docker-compose).
+logging:
+  level:
+    br.com.mirante: debug
+spring:
+  thymeleaf:
+    cache: false

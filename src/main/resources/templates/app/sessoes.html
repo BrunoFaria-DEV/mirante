@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Sessões · Mirante</title></head>
+<body>
+<main>
+    <h1 class="h2 mb-3">Sessões</h1>
+    <form method="get" th:action="@{/sessoes}" th:object="${filtros}" class="card card-body mb-4">
+        <div class="row g-3">
+            <div class="col-sm-6 col-xl-3">
+                <label for="q" class="form-label">Título ou diretório</label>
+                <input type="search" id="q" th:field="*{q}" maxlength="500" class="form-control"
+                       th:classappend="${#fields.hasErrors('q')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{q}"></div>
+            </div>
+            <div th:replace="~{app/filtros :: frente(${frentes})}"></div>
+            <div class="col-sm-6 col-xl">
+                <label for="fonte" class="form-label">Fonte</label>
+                <select id="fonte" th:field="*{fonte}" class="form-select"
+                        th:classappend="${#fields.hasErrors('fonte')} ? 'is-invalid'">
+                    <option value="">Todas</option>
+                    <option th:each="f : ${fontes}" th:value="${f.publicId}" th:text="${f.nome}"></option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('fonte')}">Selecione uma fonte válida.</div>
+            </div>
+            <div class="col-sm-6 col-xl">
+                <label for="status" class="form-label">Status</label>
+                <select id="status" th:field="*{status}" class="form-select"
+                        th:classappend="${#fields.hasErrors('status')} ? 'is-invalid'">
+                    <option value="">Todos</option>
+                    <option th:each="s : ${statusDisponiveis}" th:value="${s.name()}" th:text="${s.rotulo}"></option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('status')}">Selecione um status válido.</div>
+            </div>
+            <th:block th:replace="~{app/filtros :: periodo}"></th:block>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+            <div class="form-check mb-0">
+                <input type="checkbox" id="incluirArquivadas" name="incluirArquivadas" value="true"
+                       class="form-check-input" th:checked="${filtros?.incluirArquivadas == true}">
+                <label class="form-check-label" for="incluirArquivadas">Incluir arquivadas</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a th:href="@{/sessoes}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <p class="text-muted" th:if="${pagina.empty}">Nenhuma sessão encontrada.</p>
+    <div class="table-responsive" th:unless="${pagina.empty}">
+        <table class="table align-middle">
+            <caption class="visually-hidden">Sessões encontradas</caption>
+            <thead><tr>
+                <th scope="col">Sessão</th><th scope="col">Frente</th><th scope="col">Fonte</th>
+                <th scope="col">Status</th><th scope="col">Última atividade</th>
+            </tr></thead>
+            <tbody>
+                <tr th:each="linha : ${pagina.content}" th:with="s=${linha.sessao}">
+                    <th scope="row">
+                        <a th:href="@{/sessoes/{id}(id=${s.publicId})}" th:text="${s.nomeExibicao}"></a>
+                        <div class="text-muted mono text-break" th:text="${s.diretorio}"></div>
+                    </th>
+                    <td th:text="${s.frente?.nome ?: 'Sem frente'}"></td>
+                    <td th:text="${linha.fonte}"></td>
+                    <td>
+                        <span th:replace="~{shared/ui :: status(${s.status})}"></span>
+                        <span class="badge text-bg-secondary" th:if="${s.arquivada}">Arquivada</span>
+                    </td>
+                    <td class="text-nowrap" th:text="${@fmt.dataHora(s.ultimaAtividadeEm)}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{app/filtros :: paginacao(${pagina}, ${anterior}, ${proxima})}"></nav>
+</main>
+</body>
+</html>

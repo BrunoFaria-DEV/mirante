@@ -1,0 +1,40 @@
+@import '../shared/tema';
+@import 'bootstrap/scss/bootstrap';
+
+:focus-visible { outline: 3px solid rgba($primary, .5); outline-offset: 2px; }
+
+.navbar-brand { font-weight: 700; letter-spacing: .02em; }
+
+// Status (sessões e agentes)
+.status { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600;
+  padding: .15rem .55rem; border-radius: 999px; background: $gray-200; color: $gray-800; white-space: nowrap; }
+.status::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.status-ATIVA, .status-PENSANDO, .status-EXECUTANDO { background: rgba($success, .15); color: darken($success, 10%); }
+.status-AGUARDANDO { background: rgba($warning, .25); color: darken($warning, 25%); }
+.status-OCIOSA, .status-OCIOSO { background: rgba($info, .15); color: darken($info, 10%); }
+.status-INATIVA, .status-CONCLUIDO, .status-ENCERRADA { background: $gray-200; color: $gray-600; }
+.status-ERRO { background: rgba($danger, .15); color: $danger; }
+.status-EXECUTANDO::before, .status-PENSANDO::before, .status-ATIVA::before { animation: pulso 1.2s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .status::before { animation: none !important; } }
+
+// Frente: faixa de cor (definida via data-cor → --cor-frente)
+.frente-cor { border-left: 4px solid var(--cor-frente, $primary); }
+.frente-ponto { display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; background: var(--cor-frente, $primary); }
+
+.texto-cortado { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; }
+pre.trecho { background: $gray-900; color: $gray-100; padding: 1rem; border-radius: $border-radius; white-space: pre-wrap; word-break: break-all; }
+#caixa-publica { max-width: 28rem; }
+
+.arvore-agentes {
+  margin-bottom: 0;
+
+  .arvore-agentes {
+    border-left: 1px solid $border-color;
+    margin: .5rem 0 0 .5rem;
+    padding-left: .5rem;
+  }
+}
+
+.evento-resumo { white-space: pre-wrap; }

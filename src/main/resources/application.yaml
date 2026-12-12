@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: mirante
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # o schema é das migrations do Flyway; o Hibernate só confere
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+  docker:
+    compose:
+      lifecycle-management: start-only   # containers continuam de pé ao parar a app
+  mvc:
+    async:
+      request-timeout: -1   # conexões SSE ficam abertas; o heartbeat detecta quem caiu
+
+server:
+  port: ${MIRANTE_PORTA:8090}
+  address: ${MIRANTE_ENDERECO:127.0.0.1}   # por padrão só aceita conexões da própria máquina
+  compression:
+    enabled: true
+  servlet:
+    session:
+      timeout: 12h
+  error:
+    whitelabel:
+      enabled: false
+
+mirante:
+  fuso-horario: ${MIRANTE_FUSO:America/Sao_Paulo}
+  monitoramento:
+    minutos-para-inativa: 15         # sem eventos por esse tempo, a sessão vira "inativa"
+    dias-de-retencao: 90             # eventos mais antigos são apagados todo dia às 3h
+    tamanho-maximo-resumo: 500       # caracteres guardados de prompts, comandos e mensagens
+  claude-code:
+    transcricoes:
+      ativo: ${MIRANTE_CC_TRANSCRICOES:true}
+      diretorio: ${MIRANTE_CC_DIRETORIO:${user.home}/.claude/projects}
+      intervalo-segundos: 5
+      importar-dias: 7               # na primeira leitura, ignora arquivos mais antigos que isso
+      fonte: claude-code-local       # nome da fonte criada automaticamente para as transcrições

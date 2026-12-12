@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Mirante (dev)",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "mirante",
+      "Username": "mirante",
+      "SSLMode": "prefer"
+    }
+  }
+}

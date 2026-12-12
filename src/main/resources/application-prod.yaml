@@ -1,0 +1,9 @@
+# Produção: banco por variáveis de ambiente.
+spring:
+  datasource:
+    url: ${MIRANTE_DB_URL}
+    username: ${MIRANTE_DB_USUARIO}
+    password: ${MIRANTE_DB_SENHA}
+  docker:
+    compose:
+      enabled: false

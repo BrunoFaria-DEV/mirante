@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/publico :: publico(~{::title}, ~{::main})}">
+<head><title>Acesso negado · Mirante</title></head>
+<body>
+
+<main class="text-center">
+    <h2 class="h4">Acesso negado</h2>
+    <p>Seu perfil não tem permissão para acessar esta página.</p>
+    <a class="btn btn-primary" th:href="@{/painel}">Voltar ao painel</a>
+</main>
+</body>
+</html>

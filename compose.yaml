@@ -1,0 +1,45 @@
+# Ambiente de desenvolvimento (Postgres e pgAdmin). O Spring Boot sobe estes containers sozinho
+# ao iniciar a aplicação (spring-boot-docker-compose); também dá para usar `docker compose up -d`.
+name: mirante
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: mirante-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mirante
+      POSTGRES_USER: mirante
+      POSTGRES_PASSWORD: mirante
+      TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:5438:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mirante -d mirante"]
+      interval: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: mirante-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: mirante
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - pgadmin:/var/lib/pgadmin
+    labels:
+      org.springframework.boot.ignore: "true"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
+  pgadmin:

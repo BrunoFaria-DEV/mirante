@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/publico :: publico(~{::title}, ~{::main})}">
+<head><title>Erro interno · Mirante</title></head>
+<body>
+
+<main class="text-center">
+    <h2 class="h4">Erro interno</h2>
+    <p>O Mirante encontrou um erro. Tente novamente em instantes.</p>
+    <a class="btn btn-primary" th:href="@{/painel}">Voltar ao painel</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Usuários · Mirante</title></head>
+<body>
+
+<main>
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Usuários</h1>
+        <a class="btn btn-primary" sec:authorize="hasAuthority('USUARIO_CRIAR')" th:href="@{/admin/usuarios/novo}">
+            <i class="fa-solid fa-plus"></i> Novo usuário
+        </a>
+    </div>
+    <form method="get" th:action="@{/admin/usuarios}" class="row g-2 align-items-end mb-3">
+        <div class="col-sm-6 col-md-4">
+            <label class="form-label" for="busca">Nome ou e-mail</label>
+            <input type="search" name="busca" id="busca" class="form-control" th:value="${busca}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="fa-solid fa-magnifying-glass"></i> Buscar
+            </button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Perfil</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Último acesso</th>
+                <th scope="col" class="text-end" sec:authorize="hasAnyAuthority('USUARIO_EDITAR', 'USUARIO_EXCLUIR')">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${pagina.content}">
+                <th scope="row" th:text="${item.nome}"></th>
+                <td th:text="${item.email}"></td>
+                <td th:text="${item.perfil.nome}"></td>
+                <td th:text="${item.ativo ? 'Ativo' : 'Inativo'}"></td>
+                <td th:text="${item.ultimoAcessoEm == null ? 'Nunca' : @fmt.relativo(item.ultimoAcessoEm)}"
+                    th:title="${@fmt.dataHora(item.ultimoAcessoEm)}"></td>
+                <td class="text-end text-nowrap" sec:authorize="hasAnyAuthority('USUARIO_EDITAR', 'USUARIO_EXCLUIR')">
+                    <a class="btn btn-sm btn-outline-secondary" sec:authorize="hasAuthority('USUARIO_EDITAR')"
+                       th:href="@{/admin/usuarios/{id}/editar(id=${item.publicId})}" title="Editar" aria-label="Editar">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                    <th:block sec:authorize="hasAuthority('USUARIO_EXCLUIR')">
+                        <form th:replace="~{shared/ui :: excluir(@{/admin/usuarios/{id}/excluir(id=${item.publicId})},
+                              'Excluir este usuário?')}"></form>
+                    </th:block>
+                </td>
+            </tr>
+            <tr th:if="${pagina.content.empty}">
+                <td colspan="6" class="text-muted">Nenhum registro encontrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{shared/ui :: paginacao(${pagina})}"></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Auditoria · Mirante</title></head>
+<body>
+
+<main th:with="entidade=${param.entidade != null ? param.entidade[0] : ''},
+               usuario=${param.usuario != null ? param.usuario[0] : ''},
+               de=${param.de != null ? param.de[0] : ''}, ate=${param.ate != null ? param.ate[0] : ''}">
+    <h1 class="h3 mb-3">Auditoria</h1>
+    <form method="get" th:action="@{/admin/auditoria}" class="row g-2 align-items-end mb-3">
+        <div class="col-sm-6 col-md-2">
+            <label class="form-label" for="entidade">Entidade</label>
+            <select name="entidade" id="entidade" class="form-select">
+                <option value="">Todas</option>
+                <option th:each="opcao : ${entidades}" th:value="${opcao}" th:selected="${opcao == entidade}"
+                        th:text="${opcao == 'Usuario' ? 'Usuário' : opcao}"></option>
+            </select>
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="form-label" for="usuario">Usuário</label>
+            <input type="search" name="usuario" id="usuario" class="form-control" th:value="${usuario}">
+        </div>
+        <div class="col-sm-6 col-md-2">
+            <label class="form-label" for="de">De</label>
+            <input type="date" name="de" id="de" class="form-control" th:value="${de}">
+        </div>
+        <div class="col-sm-6 col-md-2">
+            <label class="form-label" for="ate">Até</label>
+            <input type="date" name="ate" id="ate" class="form-control" th:value="${ate}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="fa-solid fa-magnifying-glass"></i> Filtrar
+            </button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+            <tr>
+                <th scope="col">Data e hora</th>
+                <th scope="col">Usuário</th>
+                <th scope="col">Entidade</th>
+                <th scope="col">Ação</th>
+                <th scope="col">IP</th>
+                <th scope="col">Alterações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="linha : ${pagina.content}">
+                <td class="text-nowrap" th:text="${@fmt.dataHora(linha.criadoEm)}"></td>
+                <td th:text="${linha.usuario}"></td>
+                <td>
+                    <span th:text="${linha.entidade == 'Usuario' ? 'Usuário' : linha.entidade}"></span>
+                    <span th:text="${linha.entidadeId}"></span>
+                </td>
+                <td th:switch="${linha.acao}">
+                    <span th:case="'CRIACAO'">Criação</span>
+                    <span th:case="'ALTERACAO'">Alteração</span>
+                    <span th:case="'EXCLUSAO'">Exclusão</span>
+                    <span th:case="*" th:text="${linha.acao}"></span>
+                </td>
+                <td th:text="${linha.ip ?: '—'}"></td>
+                <td><pre class="trecho mono" th:text="${linha.alteracoes}"></pre></td>
+            </tr>
+            <tr th:if="${pagina.empty}">
+                <td colspan="6" class="text-muted">Nenhum registro encontrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{shared/ui :: paginacao(${pagina})}"></nav>
+</main>
+</body>
+</html>

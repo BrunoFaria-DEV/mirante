@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/publico :: publico(~{::title}, ~{::main})}">
+<head><title>Entrar · Mirante</title></head>
+<body>
+
+<main class="card shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-3">Entrar</h2>
+        <div th:if="${param.erro != null}" class="alert alert-danger" role="alert">E-mail ou senha inválidos.</div>
+        <div th:if="${param.bloqueado != null}" class="alert alert-warning" role="alert">
+            Muitas tentativas. Aguarde 15 minutos antes de tentar novamente.
+        </div>
+        <div th:if="${param.saiu != null}" class="alert alert-info" role="status">Você saiu do Mirante.</div>
+        <form method="post" th:action="@{/entrar}">
+            <div class="mb-3">
+                <label class="form-label" for="email">E-mail</label>
+                <input type="email" name="email" id="email" class="form-control" autocomplete="username" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="senha">Senha</label>
+                <input type="password" name="senha" id="senha" class="form-control" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

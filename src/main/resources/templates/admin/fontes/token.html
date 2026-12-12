@@ -1,0 +1,79 @@
+<section xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+         th:fragment="token" sec:authorize="hasAuthority('FONTE_EDITAR')" class="card mt-4">
+    <div class="card-body">
+        <h2 class="h5">Token de ingestão</h2>
+        <p th:text="${registro.temToken() ? 'Esta fonte tem um token configurado.' : 'Esta fonte está sem token.'}"></p>
+        <div th:if="${tokenGerado != null}" class="alert alert-success" role="status">
+            <p class="mb-2">Copie o token agora. Ele só aparece nesta página após a geração.</p>
+            <div class="d-flex align-items-center flex-wrap gap-2">
+                <code id="token" class="text-break" th:text="${tokenGerado}"></code>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-copiar="#token">
+                    <i class="fa-solid fa-copy"></i> Copiar token
+                </button>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <form method="post" th:action="@{/admin/fontes/{id}/gerar-token(id=${registro.publicId})}"
+                  th:attr="data-confirm=${registro.temToken() ? 'Gerar um novo token invalida o atual. Continuar?' : null}">
+                <button type="submit" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-key"></i> Gerar token
+                </button>
+            </form>
+            <form th:if="${registro.temToken()}" method="post"
+                  th:action="@{/admin/fontes/{id}/revogar-token(id=${registro.publicId})}"
+                  data-confirm="Revogar o token desta fonte?">
+                <button type="submit" class="btn btn-outline-danger">Revogar token</button>
+            </form>
+        </div>
+        <div th:switch="${registro.tipo.name()}">
+            <div th:case="'CLAUDE_CODE'">
+                <h3 class="h6">Configurar os hooks do Claude Code</h3>
+                <ol>
+                    <li>Crie o diretório <code>~/.config/mirante</code>, salve o token em
+                        <code>~/.config/mirante/token</code> e aplique <code>chmod 600 ~/.config/mirante/token</code>.</li>
+                    <li>Copie o arquivo <code>hooks/mirante-hook.sh</code> do projeto para o caminho que vai usar
+                        nos hooks e torne-o executável com <code>chmod +x /caminho/para/mirante-hook.sh</code>.</li>
+                    <li>Defina a variável de ambiente <code>MIRANTE_URL</code> com o valor
+                        <code th:text="${urlBase}">http://localhost:8090</code> no ambiente que inicia o Claude Code.</li>
+                    <li>Mescle o trecho abaixo com <code>~/.claude/settings.json</code> e ajuste o caminho do script.</li>
+                </ol>
+                <pre class="trecho mono">{
+  "hooks": {
+    "SessionStart": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "SessionEnd": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "PreToolUse": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "PostToolUse": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "PostToolUseFailure": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "Notification": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "SubagentStart": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "SubagentStop": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}],
+    "PreCompact": [{"matcher": "", "hooks": [{"type": "command", "command": "/caminho/para/mirante-hook.sh"}]}]
+  }
+}</pre>
+            </div>
+            <div th:case="'GENERICO'">
+                <h3 class="h6">Enviar eventos por HTTP</h3>
+                <p>Defina a variável <code>MIRANTE_TOKEN</code> com o token desta fonte. Use a hora em que o evento ocorreu
+                    e uma chave própria para cada evento da sessão.</p>
+                <pre class="trecho mono" th:inline="text">curl -X POST '[[${urlBase}]]/api/ingestao/eventos' \
+  -H "Authorization: Bearer $MIRANTE_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "eventos": [{
+      "chave": "inicio-1",
+      "tipo": "SESSAO_INICIO",
+      "ocorridoEm": "2026-01-01T12:00:00Z",
+      "sessao": "sessao-1",
+      "diretorio": "/home/ana/projetos/loja",
+      "tituloSessao": "Sessão de exemplo"
+    }]
+  }'</pre>
+            </div>
+            <div th:case="'OTEL'">
+                <p class="mb-0">O receptor OTLP chega na v2, no endpoint <code>/api/adaptadores/otel/v1/traces</code>.</p>
+            </div>
+        </div>
+    </div>
+</section>

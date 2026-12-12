@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!--/* Layout das telas sem login (entrar, primeiro acesso, erros). */-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:fragment="publico(title, content)">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Mirante</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <th:block th:replace="~{shared/ui :: vite('app')}"></th:block>
+</head>
+<body class="d-flex align-items-center min-vh-100">
+<div class="container" id="caixa-publica">
+    <h1 class="h3 text-center text-primary mb-4"><i class="fa-solid fa-binoculars"></i> Mirante</h1>
+    <div th:replace="~{shared/ui :: flash}"></div>
+    <th:block th:replace="${content}"></th:block>
+</div>
+</body>
+</html>

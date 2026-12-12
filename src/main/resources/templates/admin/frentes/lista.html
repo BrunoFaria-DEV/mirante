@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Frentes · Mirante</title></head>
+<body>
+
+<main>
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Frentes</h1>
+        <a class="btn btn-primary" sec:authorize="hasAuthority('FRENTE_CRIAR')" th:href="@{/admin/frentes/novo}">
+            <i class="fa-solid fa-plus"></i> Nova frente
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Padrão de diretório</th>
+                <th scope="col">Ordem</th>
+                <th scope="col" class="text-end" sec:authorize="hasAnyAuthority('FRENTE_EDITAR', 'FRENTE_EXCLUIR')">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${frentes}">
+                <th scope="row">
+                    <span class="frente-ponto me-1" th:attr="data-cor=${item.cor}" aria-hidden="true"></span>
+                    <span th:text="${item.nome}"></span>
+                </th>
+                <td th:text="${item.descricao}"></td>
+                <td class="mono" th:text="${item.padraoDiretorio}"></td>
+                <td th:text="${item.ordem}"></td>
+                <td class="text-end text-nowrap" sec:authorize="hasAnyAuthority('FRENTE_EDITAR', 'FRENTE_EXCLUIR')">
+                    <a class="btn btn-sm btn-outline-secondary" sec:authorize="hasAuthority('FRENTE_EDITAR')"
+                       th:href="@{/admin/frentes/{id}/editar(id=${item.publicId})}" title="Editar" aria-label="Editar">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                    <th:block sec:authorize="hasAuthority('FRENTE_EXCLUIR')">
+                        <form th:replace="~{shared/ui :: excluir(@{/admin/frentes/{id}/excluir(id=${item.publicId})},
+                              'Excluir esta frente?')}"></form>
+                    </th:block>
+                </td>
+            </tr>
+            <tr th:if="${frentes.empty}">
+                <td colspan="5" class="text-muted">Nenhum registro encontrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

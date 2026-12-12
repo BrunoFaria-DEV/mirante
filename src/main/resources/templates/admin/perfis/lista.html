@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Perfis · Mirante</title></head>
+<body>
+
+<main>
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Perfis</h1>
+        <a class="btn btn-primary" sec:authorize="hasAuthority('PERFIL_CRIAR')" th:href="@{/admin/perfis/novo}">
+            <i class="fa-solid fa-plus"></i> Novo perfil
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Permissões</th>
+                <th scope="col" class="text-end" sec:authorize="hasAnyAuthority('PERFIL_EDITAR', 'PERFIL_EXCLUIR')">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${perfis}">
+                <th scope="row">
+                    <span th:text="${item.nome}"></span>
+                    <span th:if="${item.sistema}" class="badge text-bg-secondary">Sistema</span>
+                </th>
+                <td th:text="${item.descricao}"></td>
+                <td th:text="${item.permissoes.size()}"></td>
+                <td class="text-end text-nowrap" sec:authorize="hasAnyAuthority('PERFIL_EDITAR', 'PERFIL_EXCLUIR')">
+                    <a class="btn btn-sm btn-outline-secondary" sec:authorize="hasAuthority('PERFIL_EDITAR')"
+                       th:href="@{/admin/perfis/{id}/editar(id=${item.publicId})}" title="Editar" aria-label="Editar">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                    <th:block sec:authorize="hasAuthority('PERFIL_EXCLUIR')" th:unless="${item.sistema}">
+                        <form th:replace="~{shared/ui :: excluir(@{/admin/perfis/{id}/excluir(id=${item.publicId})},
+                              'Excluir este perfil?')}"></form>
+                    </th:block>
+                </td>
+            </tr>
+            <tr th:if="${perfis.empty}">
+                <td colspan="4" class="text-muted">Nenhum registro encontrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title th:text="|${sessao.nome} · Mirante|">Sessão · Mirante</title></head>
+<body>
+<main>
+    <a th:href="@{/sessoes}" class="d-inline-block mb-3"><i class="fa-solid fa-arrow-left"></i> Sessões</a>
+    <header class="card card-body mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+            <div>
+                <h1 class="h2 text-break" th:text="${sessao.nome}">Sessão</h1>
+                <span th:replace="~{shared/ui :: status(${sessao.status})}"></span>
+                <span class="badge text-bg-secondary" th:if="${sessao.arquivada}">Arquivada</span>
+            </div>
+            <div sec:authorize="hasAuthority('SESSAO_ARQUIVAR')">
+                <form th:unless="${sessao.arquivada}" method="post"
+                      th:action="@{/sessoes/{id}/arquivar(id=${sessao.publicId})}">
+                    <button type="submit" class="btn btn-outline-secondary">
+                        <i class="fa-solid fa-box-archive"></i> Arquivar</button>
+                </form>
+                <form th:if="${sessao.arquivada}" method="post"
+                      th:action="@{/sessoes/{id}/reabrir(id=${sessao.publicId})}">
+                    <button type="submit" class="btn btn-outline-secondary">
+                        <i class="fa-solid fa-box-open"></i> Reabrir</button>
+                </form>
+            </div>
+        </div>
+        <dl class="row mb-0">
+            <dt class="col-sm-2">Diretório</dt>
+            <dd class="col-sm-10 mono text-break" th:text="${sessao.diretorio ?: '—'}"></dd>
+            <dt class="col-sm-2">Branch</dt>
+            <dd class="col-sm-4 mono text-break" th:text="${sessao.branch ?: '—'}"></dd>
+            <dt class="col-sm-2">Modelo</dt>
+            <dd class="col-sm-4 text-break" th:text="${sessao.modelo ?: '—'}"></dd>
+            <dt class="col-sm-2">Fonte</dt>
+            <dd class="col-sm-4" th:text="${sessao.fonte ?: '—'}"></dd>
+            <dt class="col-sm-2">Frente</dt>
+            <dd class="col-sm-4" th:text="${sessao.frente ?: 'Sem frente'}"></dd>
+            <dt class="col-sm-2">Início</dt>
+            <dd class="col-sm-4" th:text="${@fmt.dataHora(sessao.iniciadaEm)}"></dd>
+            <dt class="col-sm-2">Duração</dt>
+            <dd class="col-sm-4" th:text="${@fmt.duracao(sessao.iniciadaEm, sessao.encerradaEm)}"></dd>
+        </dl>
+    </header>
+    <div data-island="Sessao" th:attr="data-props=${propsSessao}"><p role="status">Carregando atividade…</p></div>
+</main>
+</body>
+</html>

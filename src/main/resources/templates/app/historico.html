@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Histórico · Mirante</title></head>
+<body>
+<main>
+    <h1 class="h2 mb-3">Histórico</h1>
+    <form method="get" th:action="@{/historico}" th:object="${filtros}" class="card card-body mb-4">
+        <div class="row g-3">
+            <div class="col-sm-6 col-xl-3">
+                <label for="q" class="form-label">Texto no resumo</label>
+                <input type="search" id="q" th:field="*{q}" maxlength="1000" class="form-control"
+                       th:classappend="${#fields.hasErrors('q')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{q}"></div>
+            </div>
+            <div class="col-sm-6 col-xl">
+                <label for="ferramenta" class="form-label">Ferramenta</label>
+                <input type="text" id="ferramenta" th:field="*{ferramenta}" maxlength="120" class="form-control"
+                       th:classappend="${#fields.hasErrors('ferramenta')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{ferramenta}"></div>
+            </div>
+            <div class="col-sm-6 col-xl">
+                <label for="tipo" class="form-label">Tipo</label>
+                <select id="tipo" th:field="*{tipo}" class="form-select"
+                        th:classappend="${#fields.hasErrors('tipo')} ? 'is-invalid'">
+                    <option value="">Todos</option>
+                    <option th:each="t : ${tipos}" th:value="${t.codigo}" th:text="${t.rotulo}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{tipo}"></div>
+            </div>
+            <div th:replace="~{app/filtros :: frente(${frentes})}"></div>
+            <th:block th:replace="~{app/filtros :: periodo}"></th:block>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a th:href="@{/historico}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <p class="text-muted" th:if="${pagina.empty}">Nenhum evento encontrado.</p>
+    <div class="table-responsive" th:unless="${pagina.empty}">
+        <table class="table align-middle">
+            <caption class="visually-hidden">Eventos encontrados</caption>
+            <thead><tr>
+                <th scope="col">Data e hora</th><th scope="col">Tipo</th><th scope="col">Ferramenta</th>
+                <th scope="col">Resumo</th><th scope="col">Sessão</th>
+            </tr></thead>
+            <tbody>
+                <tr th:each="e : ${pagina.content}">
+                    <td class="text-nowrap" th:text="${@fmt.dataHora(e.ocorridoEm)}"></td>
+                    <td th:text="${rotulos[e.tipo] ?: e.tipo}"></td>
+                    <td th:text="${e.ferramenta ?: '—'}"></td>
+                    <td class="text-break" th:text="${e.resumo ?: '—'}"></td>
+                    <td><a th:href="@{/sessoes/{id}(id=${e.sessao})}">Ver sessão</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{app/filtros :: paginacao(${pagina}, ${anterior}, ${proxima})}"></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="frente(frentes)" class="col-sm-6 col-xl">
+    <label for="frente" class="form-label">Frente</label>
+    <select id="frente" th:field="*{frente}" class="form-select"
+            th:classappend="${#fields.hasErrors('frente')} ? 'is-invalid'">
+        <option value="">Todas</option>
+        <option th:each="f : ${frentes}" th:value="${f.publicId}" th:text="${f.nome}"></option>
+    </select>
+    <div class="invalid-feedback" th:errors="*{frente}">Selecione uma frente válida.</div>
+</div>
+<th:block th:fragment="periodo">
+    <div class="col-sm-6 col-xl">
+        <label for="de" class="form-label">De</label>
+        <input type="date" id="de" th:field="*{de}" class="form-control"
+               th:classappend="${#fields.hasErrors('de')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('de')}">Informe uma data inicial válida.</div>
+    </div>
+    <div class="col-sm-6 col-xl">
+        <label for="ate" class="form-label">Até</label>
+        <input type="date" id="ate" th:field="*{ate}" class="form-control"
+               th:classappend="${#fields.hasErrors('ate')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('ate')}">Informe uma data final válida.</div>
+    </div>
+</th:block>
+<nav th:fragment="paginacao(pagina, anterior, proxima)" th:if="${pagina.totalPages > 1}" aria-label="Paginação">
+    <ul class="pagination pagination-sm">
+        <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
+            <span th:if="${pagina.first}" class="page-link" aria-disabled="true">Anterior</span>
+            <a th:unless="${pagina.first}" class="page-link" th:href="${anterior}">Anterior</a>
+        </li>
+        <li class="page-item"><span class="page-link" aria-current="page"
+            th:text="|${pagina.number + 1} de ${pagina.totalPages}|"></span></li>
+        <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
+            <span th:if="${pagina.last}" class="page-link" aria-disabled="true">Próxima</span>
+            <a th:unless="${pagina.last}" class="page-link" th:href="${proxima}">Próxima</a>
+        </li>
+    </ul>
+    <p class="text-muted small" th:text="|${pagina.totalElements} registro(s)|"></p>
+</nav>
+</body>
+</html>

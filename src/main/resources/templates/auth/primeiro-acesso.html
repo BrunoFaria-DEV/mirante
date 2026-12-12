@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/publico :: publico(~{::title}, ~{::main})}">
+<head><title>Primeiro acesso · Mirante</title></head>
+<body>
+
+<main class="card shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-2">Primeiro acesso</h2>
+        <p>Crie o administrador desta instalação para começar a usar o Mirante.</p>
+        <form method="post" th:action="@{/primeiro-acesso}" th:object="${form}">
+            <div th:replace="~{shared/ui :: campo('nome', 'Nome', 'text')}"></div>
+            <div th:replace="~{shared/ui :: campo('email', 'E-mail', 'email')}"></div>
+            <div class="mb-3">
+                <label class="form-label" for="senha">Senha</label>
+                <input type="password" name="senha" id="senha" class="form-control" autocomplete="new-password"
+                       required minlength="10" maxlength="100" aria-describedby="senha-ajuda"
+                       th:classappend="${#fields.hasErrors('senha')} ? 'is-invalid'">
+                <div id="senha-ajuda" class="form-text">Use pelo menos 10 caracteres.</div>
+                <div class="invalid-feedback" th:errors="*{senha}"></div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Criar administrador</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

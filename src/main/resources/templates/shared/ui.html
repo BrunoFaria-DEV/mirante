@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--/* Fragmentos reutilizáveis (guia, seção 9). */-->
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--/* Assets do Vite (CSS, preloads e JS da entrada) */-->
+<th:block th:fragment="vite(entry)">
+    <link th:each="href : ${@vite.css(entry)}" rel="stylesheet" th:href="@{${href}}">
+    <link th:each="href : ${@vite.preloads(entry)}" rel="modulepreload" th:href="@{${href}}">
+    <script type="module" th:with="src=${@vite.js(entry)}" th:src="@{${src}}"></script>
+</th:block>
+
+<!--/* Mensagem flash: ${flash} = Flash.Mensagem(nivel, texto) */-->
+<div th:fragment="flash" th:if="${flash != null}" th:class="'alert alert-' + ${flash.nivel} + ' alert-dismissible'"
+     role="alert">
+    <span th:text="${flash.texto}">Mensagem</span>
+</div>
+
+<!--/* Campo de texto com rótulo e erro. Uso dentro de th:object:
+  <div th:replace="~{shared/ui :: campo('nome', 'Nome', 'text')}"></div> */-->
+<div th:fragment="campo(nome, rotulo, tipo)" class="mb-3">
+    <label class="form-label" th:for="${nome}" th:text="${rotulo}">Rótulo</label>
+    <input th:type="${tipo}" class="form-control" th:id="${nome}" th:field="*{__${nome}__}"
+           th:classappend="${#fields.hasErrors(nome)} ? 'is-invalid'">
+    <div class="invalid-feedback" th:if="${#fields.hasErrors(nome)}" th:errors="*{__${nome}__}">Erro</div>
+</div>
+
+<!--/* Área de texto */-->
+<div th:fragment="texto(nome, rotulo)" class="mb-3">
+    <label class="form-label" th:for="${nome}" th:text="${rotulo}">Rótulo</label>
+    <textarea class="form-control" rows="3" th:id="${nome}" th:field="*{__${nome}__}"
+              th:classappend="${#fields.hasErrors(nome)} ? 'is-invalid'"></textarea>
+    <div class="invalid-feedback" th:if="${#fields.hasErrors(nome)}" th:errors="*{__${nome}__}">Erro</div>
+</div>
+
+<!--/* Select: opcoes = lista; valor/texto = nomes das propriedades de cada opção */-->
+<div th:fragment="select(nome, rotulo, opcoes, valor, texto)" class="mb-3">
+    <label class="form-label" th:for="${nome}" th:text="${rotulo}">Rótulo</label>
+    <select class="form-select" th:id="${nome}" th:field="*{__${nome}__}"
+            th:classappend="${#fields.hasErrors(nome)} ? 'is-invalid'">
+        <option th:each="o : ${opcoes}" th:value="${o.__${valor}__}" th:text="${o.__${texto}__}"></option>
+    </select>
+    <div class="invalid-feedback" th:if="${#fields.hasErrors(nome)}" th:errors="*{__${nome}__}">Erro</div>
+</div>
+
+<!--/* Checkbox */-->
+<div th:fragment="checkbox(nome, rotulo)" class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" th:id="${nome}" th:field="*{__${nome}__}">
+    <label class="form-check-label" th:for="${nome}" th:text="${rotulo}">Rótulo</label>
+</div>
+
+<!--/* Botões do formulário: salvar + voltar */-->
+<div th:fragment="botoes(voltar)" class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a class="btn btn-outline-secondary" th:href="${voltar}">Voltar</a>
+</div>
+
+<!--/* Botão de excluir (POST + confirmação por data-confirm) */-->
+<form th:fragment="excluir(acao, mensagem)" method="post" th:action="${acao}" class="d-inline"
+      th:attr="data-confirm=${mensagem}">
+    <button type="submit" class="btn btn-sm btn-outline-danger" title="Excluir" aria-label="Excluir">
+        <i class="fa-solid fa-trash"></i></button>
+</form>
+
+<!--/* Paginação que preserva os filtros da URL. pagina = Page<?> */-->
+<nav th:fragment="paginacao(pagina)" th:if="${pagina.totalPages > 1}" aria-label="Paginação">
+    <ul class="pagination pagination-sm">
+        <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
+            <a class="page-link" th:href="${@paginacao.url(pagina.number - 1)}">Anterior</a>
+        </li>
+        <li class="page-item disabled"><span class="page-link"
+            th:text="|${pagina.number + 1} de ${pagina.totalPages}|">1 de 1</span></li>
+        <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
+            <a class="page-link" th:href="${@paginacao.url(pagina.number + 1)}">Próxima</a>
+        </li>
+    </ul>
+    <p class="text-muted small" th:text="|${pagina.totalElements} registro(s)|"></p>
+</nav>
+
+<!--/* Selo de status: valor = enum com getRotulo() */-->
+<span th:fragment="status(valor)" th:class="'status status-' + ${valor.name()}" th:text="${valor.rotulo}">Status</span>
+
+</body>
+</html>

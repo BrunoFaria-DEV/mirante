@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Fontes · Mirante</title></head>
+<body>
+
+<main>
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Fontes</h1>
+        <a class="btn btn-primary" sec:authorize="hasAuthority('FONTE_CRIAR')" th:href="@{/admin/fontes/novo}">
+            <i class="fa-solid fa-plus"></i> Nova fonte
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Último evento</th>
+                <th scope="col" class="text-end" sec:authorize="hasAnyAuthority('FONTE_EDITAR', 'FONTE_EXCLUIR')">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${fontes}">
+                <th scope="row" th:text="${item.nome}"></th>
+                <td th:text="${item.tipo.rotulo}"></td>
+                <td th:text="${item.ativa ? 'Ativa' : 'Inativa'}"></td>
+                <td th:text="${item.ultimoEventoEm == null ? 'Nenhum' : @fmt.relativo(item.ultimoEventoEm)}"
+                    th:title="${@fmt.dataHora(item.ultimoEventoEm)}"></td>
+                <td class="text-end text-nowrap" sec:authorize="hasAnyAuthority('FONTE_EDITAR', 'FONTE_EXCLUIR')">
+                    <a class="btn btn-sm btn-outline-secondary" sec:authorize="hasAuthority('FONTE_EDITAR')"
+                       th:href="@{/admin/fontes/{id}/editar(id=${item.publicId})}" title="Editar" aria-label="Editar">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                    <th:block sec:authorize="hasAuthority('FONTE_EXCLUIR')">
+                        <form th:replace="~{shared/ui :: excluir(@{/admin/fontes/{id}/excluir(id=${item.publicId})},
+                              'Excluir esta fonte?')}"></form>
+                    </th:block>
+                </td>
+            </tr>
+            <tr th:if="${fontes.empty}">
+                <td colspan="5" class="text-muted">Nenhum registro encontrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/publico :: publico(~{::title}, ~{::main})}">
+<head><title>Página não encontrada · Mirante</title></head>
+<body>
+
+<main class="text-center">
+    <h2 class="h4">Página não encontrada</h2>
+    <p>Confira o endereço ou volte ao painel.</p>
+    <a class="btn btn-primary" th:href="@{/painel}">Voltar ao painel</a>
+</main>
+</body>
+</html>

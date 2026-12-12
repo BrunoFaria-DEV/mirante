@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--/* Layout único das telas logadas. Uso:
+  <html th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}"> ... <title>X</title> ... <main>...</main> */-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(title, content)">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Mirante</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <th:block th:replace="~{shared/ui :: vite('app')}"></th:block>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4" aria-label="Menu principal">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/painel"><i class="fa-solid fa-binoculars"></i> Mirante</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" sec:authorize="hasAuthority('SESSAO_VER')">
+                    <a class="nav-link" href="/painel"><i class="fa-solid fa-gauge"></i> Painel</a></li>
+                <li class="nav-item" sec:authorize="hasAuthority('SESSAO_VER')">
+                    <a class="nav-link" href="/sessoes"><i class="fa-solid fa-list"></i> Sessões</a></li>
+                <li class="nav-item" sec:authorize="hasAuthority('SESSAO_VER')">
+                    <a class="nav-link" href="/historico"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a></li>
+                <li class="nav-item dropdown"
+                    sec:authorize="hasAnyAuthority('FRENTE_VER','FONTE_VER','USUARIO_VER','PERFIL_VER','AUDITORIA_VER')">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">Administração</a>
+                    <ul class="dropdown-menu">
+                        <li sec:authorize="hasAuthority('FRENTE_VER')"><a class="dropdown-item" href="/admin/frentes">
+                            <i class="fa-solid fa-layer-group"></i> Frentes</a></li>
+                        <li sec:authorize="hasAuthority('FONTE_VER')"><a class="dropdown-item" href="/admin/fontes">
+                            <i class="fa-solid fa-plug"></i> Fontes</a></li>
+                        <li sec:authorize="hasAuthority('USUARIO_VER')"><a class="dropdown-item" href="/admin/usuarios">
+                            <i class="fa-solid fa-users"></i> Usuários</a></li>
+                        <li sec:authorize="hasAuthority('PERFIL_VER')"><a class="dropdown-item" href="/admin/perfis">
+                            <i class="fa-solid fa-user-shield"></i> Perfis</a></li>
+                        <li sec:authorize="hasAuthority('AUDITORIA_VER')"><a class="dropdown-item" href="/admin/auditoria">
+                            <i class="fa-solid fa-clipboard-list"></i> Auditoria</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <span class="navbar-text me-3" sec:authentication="principal.nome">Usuário</span>
+            <form method="post" action="/sair" class="d-inline">
+                <button type="submit" class="btn btn-outline-light btn-sm">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+            </form>
+        </div>
+    </div>
+</nav>
+<div class="container-fluid px-4">
+    <div th:replace="~{shared/ui :: flash}"></div>
+    <th:block th:replace="${content}"></th:block>
+</div>
+<footer class="container-fluid px-4 py-4 text-muted small">Mirante · open source · Bruno Faria</footer>
+</body>
+</html>

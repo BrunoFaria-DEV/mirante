@@ -1,0 +1,24 @@
+{
+  "name": "mirante-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "sass": "^1.108.2",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.9"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
