@@ -5,6 +5,7 @@ public enum StatusAgente {
     EXECUTANDO("Executando"),
     AGUARDANDO("Aguardando você"),
     OCIOSO("Ocioso"),
+    SEM_COTA("Sem cota"),
     CONCLUIDO("Concluído"),
     ERRO("Erro");
 

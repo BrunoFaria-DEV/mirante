@@ -4,6 +4,8 @@ package br.com.mirante.acesso.domain;
 public enum Permissao {
     SESSAO_VER("Sessões", "Ver painel, sessões e histórico"),
     SESSAO_ARQUIVAR("Sessões", "Arquivar e reabrir sessões"),
+    PROCESSO_VER("Sessões", "Ver CPU e memória dos agentes"),
+    RETOMADA_GERENCIAR("Sessões", "Ligar, desligar e disparar a retomada automática"),
     FRENTE_VER("Frentes", "Ver"),
     FRENTE_CRIAR("Frentes", "Criar"),
     FRENTE_EDITAR("Frentes", "Editar"),

@@ -6,14 +6,14 @@ import {
   faBinoculars, faGauge, faList, faClockRotateLeft, faLayerGroup, faPlug, faUsers, faUserShield, faClipboardList,
   faRightFromBracket, faPlus, faPen, faTrash, faMagnifyingGlass, faKey, faCopy, faCircle, faRobot, faUser,
   faTerminal, faHourglassHalf, faCircleCheck, faCircleExclamation, faMoon, faBoxArchive, faBoxOpen, faChevronRight,
-  faChevronDown, faCodeBranch, faFolder, faArrowLeft, faBolt, faComment,
+  faChevronDown, faCodeBranch, faFolder, faArrowLeft, faBolt, faComment, faDiagramProject, faMicrochip, faRotate,
 } from '@fortawesome/free-solid-svg-icons';
 
 library.add(
   faBinoculars, faGauge, faList, faClockRotateLeft, faLayerGroup, faPlug, faUsers, faUserShield, faClipboardList,
   faRightFromBracket, faPlus, faPen, faTrash, faMagnifyingGlass, faKey, faCopy, faCircle, faRobot, faUser,
   faTerminal, faHourglassHalf, faCircleCheck, faCircleExclamation, faMoon, faBoxArchive, faBoxOpen, faChevronRight,
-  faChevronDown, faCodeBranch, faFolder, faArrowLeft, faBolt, faComment,
+  faChevronDown, faCodeBranch, faFolder, faArrowLeft, faBolt, faComment, faDiagramProject, faMicrochip, faRotate,
 );
 
 export function iniciarIcones() {

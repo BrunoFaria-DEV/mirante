@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{shared/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Mapa · Mirante</title></head>
+<body>
+<main>
+    <h1 class="h2 mb-3">Mapa de agentes</h1>
+    <p class="text-muted small">Instâncias de agentes nesta máquina, de qualquer ferramenta, ligadas a quem as abriu.</p>
+    <div data-island="Mapa" data-props='{"url":"/mapa/dados","stream":"/painel/stream"}'>
+        <p role="status">Carregando mapa…</p></div>
+</main>
+</body>
+</html>

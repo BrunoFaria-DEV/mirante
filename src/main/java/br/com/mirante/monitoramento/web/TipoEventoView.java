@@ -16,7 +16,8 @@ public record TipoEventoView(String codigo, String rotulo) {
             de("OCIOSO", "Ocioso"),
             de("SUBAGENTE_INICIO", "Início do subagente"),
             de("SUBAGENTE_FIM", "Fim do subagente"),
-            de("ERRO", "Erro"));
+            de("ERRO", "Erro"),
+            de("LIMITE_USO", "Limite de uso"));
 
     static final Map<String, String> ROTULOS =
             OPCOES.stream().collect(Collectors.toUnmodifiableMap(TipoEventoView::codigo, TipoEventoView::rotulo));

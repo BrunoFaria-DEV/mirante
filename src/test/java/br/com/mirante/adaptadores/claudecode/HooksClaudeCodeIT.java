@@ -17,7 +17,14 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest(properties = {"mirante.claude-code.transcricoes.ativo=false", "spring.docker.compose.enabled=false"})
+@SpringBootTest(
+        properties = {
+            "mirante.claude-code.transcricoes.ativo=false",
+            "mirante.codex.ativo=false",
+            "mirante.processos.ativo=false",
+            "mirante.retomada.executar=false",
+            "spring.docker.compose.enabled=false"
+        })
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 class HooksClaudeCodeIT {

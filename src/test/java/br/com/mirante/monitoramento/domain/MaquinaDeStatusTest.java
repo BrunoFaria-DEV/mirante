@@ -29,6 +29,22 @@ class MaquinaDeStatusTest {
     }
 
     @Test
+    void semCotaSoSaiQuandoVoltaATrabalhar() {
+        var limite = br.com.mirante.ingestao.domain.TipoEvento.LIMITE_USO;
+        var ocioso = br.com.mirante.ingestao.domain.TipoEvento.OCIOSO;
+        assertThat(MaquinaDeStatus.proximo(EXECUTANDO, limite, TipoAgente.PRINCIPAL))
+                .isEqualTo(SEM_COTA);
+        assertThat(MaquinaDeStatus.proximo(SEM_COTA, FERRAMENTA_FIM, TipoAgente.PRINCIPAL))
+                .isEqualTo(SEM_COTA);
+        assertThat(MaquinaDeStatus.proximo(SEM_COTA, ocioso, TipoAgente.PRINCIPAL))
+                .isEqualTo(SEM_COTA);
+        assertThat(MaquinaDeStatus.proximo(SEM_COTA, PROMPT, TipoAgente.PRINCIPAL))
+                .isEqualTo(PENSANDO);
+        assertThat(MaquinaDeStatus.daSessao(false, List.of(SEM_COTA, CONCLUIDO)))
+                .isEqualTo(StatusSessao.AGUARDANDO_COTA);
+    }
+
+    @Test
     void conclusaoDoSubagenteResisteAEventoAtrasado() {
         assertThat(MaquinaDeStatus.proximo(EXECUTANDO, SUBAGENTE_FIM, TipoAgente.SUBAGENTE))
                 .isEqualTo(CONCLUIDO);

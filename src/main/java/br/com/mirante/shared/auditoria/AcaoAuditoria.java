@@ -3,5 +3,7 @@ package br.com.mirante.shared.auditoria;
 public enum AcaoAuditoria {
     CRIACAO,
     ALTERACAO,
-    EXCLUSAO
+    EXCLUSAO,
+    /** Execução de comando local (ex.: retomada de agente). */
+    EXECUCAO
 }

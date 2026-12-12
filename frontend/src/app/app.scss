@@ -38,3 +38,67 @@ pre.trecho { background: $gray-900; color: $gray-100; padding: 1rem; border-radi
 }
 
 .evento-resumo { white-space: pre-wrap; }
+
+// Status novos: sem cota / aguardando cota
+.status-SEM_COTA, .status-AGUARDANDO_COTA { background: rgba($orange, .18); color: darken($orange, 18%); }
+
+// ---------- Mapa de agentes (diagrama) ----------
+.mapa-limites { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.mapa-limite { background: $gray-900; color: $gray-300; border-radius: .6rem; padding: .75rem 1rem; font-size: .85rem;
+  .mapa-limite-titulo { color: $gray-500; margin-bottom: .5rem; }
+  .mapa-limite-linha { display: flex; justify-content: space-between; gap: .5rem; color: $gray-100; }
+  .mapa-limite-reset { color: $gray-500; }
+  .progress { height: .35rem; background: $gray-700; margin: .3rem 0 .6rem; }
+  .progress-bar { background: #2f81f7; }
+  .progress-bar.alto { background: $warning; }
+  .progress-bar.esgotado { background: $danger; }
+}
+.mapa-tela { position: relative; overflow: auto; padding: 1rem 1rem 2rem; min-height: 16rem;
+  background-color: $gray-100; border-radius: .5rem;
+  background-image: radial-gradient($gray-300 1px, transparent 1px); background-size: 18px 18px; }
+.mapa-linhas { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.mapa-linhas path { fill: none; stroke: $gray-500; stroke-width: 2.5; }
+.mapa-linhas path.ativo { stroke: $success; stroke-dasharray: 7 5; animation: fluxo 1s linear infinite; }
+.mapa-linhas path.cota { stroke: $orange; }
+.mapa-linhas path.erro { stroke: $danger; }
+.mapa-linhas circle { fill: $white; stroke: $gray-600; stroke-width: 2; }
+@keyframes fluxo { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { .mapa-linhas path.ativo { animation: none; } }
+.mapa-grupos { display: flex; flex-wrap: wrap; gap: 2.5rem 3rem; align-items: flex-start; justify-content: center; }
+.mapa-grupo { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.mapa-porta { position: relative; z-index: 1; background: $gray-700; color: $white; border-radius: 1rem;
+  padding: .15rem .75rem; font-size: .75rem; font-family: $font-family-monospace; }
+.mapa-ramo { display: flex; flex-direction: column; align-items: center; width: max-content; }
+.mapa-filhos { display: flex; gap: 2.25rem; align-items: flex-start; padding-top: 2.75rem; }
+.mapa-filho { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.mapa-no { position: relative; z-index: 1; width: 17rem; background: $white; border: 1px solid $gray-300;
+  border-top: 4px solid $gray-500; border-radius: .5rem; box-shadow: 0 2px 6px rgba(0,0,0,.08); font-size: .85rem;
+  &.no-MAQUINA { width: auto; border-top-color: $primary; padding: .4rem 1rem; font-weight: 600; }
+  &.st-PENSANDO, &.st-EXECUTANDO { border-top-color: $success; }
+  &.st-AGUARDANDO { border-top-color: $warning; }
+  &.st-SEM_COTA { border-top-color: $orange; }
+  &.st-ERRO { border-top-color: $danger; }
+  .mapa-no-cabeca { display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+    padding: .4rem .6rem; border-bottom: 1px solid $gray-200; }
+  .mapa-no-corpo { padding: .45rem .6rem; }
+  .mapa-no-id { font-family: $font-family-monospace; font-size: .72rem; color: $gray-600; }
+  .mapa-no-atividade { color: $gray-700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.mapa-caixas { position: relative; z-index: 1; display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+.mapa-caixa { width: 15rem; background: $gray-800; color: $gray-100; border-radius: .45rem; font-size: .75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  .mapa-caixa-titulo { display: flex; align-items: center; gap: .4rem; padding: .3rem .55rem; font-weight: 600;
+    border-bottom: 1px solid $gray-700; color: $gray-300; }
+  .mapa-caixa-corpo { padding: .4rem .55rem; }
+  .mono { font-family: $font-family-monospace; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { display: flex; gap: .35rem; align-items: baseline; }
+  li .cmd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ok { color: lighten($success, 15%); } .falha { color: lighten($danger, 15%); } .rodando { color: $yellow; }
+  .metricas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; text-align: center; }
+  .metricas strong { display: block; font-size: .95rem; color: $white; }
+  .metricas span { color: $gray-500; }
+  svg.grafico { width: 100%; height: 28px; margin-top: .3rem; }
+  svg.grafico polyline { fill: none; stroke: #2f81f7; stroke-width: 1.5; }
+  .btn { --bs-btn-padding-y: .1rem; --bs-btn-padding-x: .4rem; --bs-btn-font-size: .72rem; }
+}

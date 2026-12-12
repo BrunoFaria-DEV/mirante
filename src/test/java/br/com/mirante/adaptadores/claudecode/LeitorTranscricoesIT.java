@@ -22,6 +22,9 @@ import org.springframework.test.context.DynamicPropertySource;
         properties = {
             "mirante.claude-code.transcricoes.ativo=true",
             "mirante.claude-code.transcricoes.intervalo-segundos=3600",
+            "mirante.codex.ativo=false",
+            "mirante.processos.ativo=false",
+            "mirante.retomada.executar=false",
             "spring.docker.compose.enabled=false"
         })
 @AutoConfigureMockMvc

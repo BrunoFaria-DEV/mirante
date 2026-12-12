@@ -27,7 +27,12 @@ class FiltroTokenApi extends OncePerRequestFilter {
         if (cabecalho != null && cabecalho.startsWith(PREFIXO)) {
             autenticacao
                     .autenticar(cabecalho.substring(PREFIXO.length()).trim())
-                    .ifPresent(a -> SecurityContextHolder.getContext().setAuthentication(a));
+                    .ifPresent(a -> {
+                        // Contexto novo: não altera o objeto compartilhado de outra autenticação.
+                        var contexto = SecurityContextHolder.createEmptyContext();
+                        contexto.setAuthentication(a);
+                        SecurityContextHolder.setContext(contexto);
+                    });
         }
         chain.doFilter(req, res);
     }

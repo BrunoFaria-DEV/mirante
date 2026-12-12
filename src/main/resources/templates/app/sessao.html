@@ -42,7 +42,26 @@
             <dd class="col-sm-4" th:text="${@fmt.duracao(sessao.iniciadaEm, sessao.encerradaEm)}"></dd>
         </dl>
     </header>
-    <div data-island="Sessao" th:attr="data-props=${propsSessao}"><p role="status">Carregando atividade…</p></div>
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="aba-atividade" data-bs-toggle="tab" data-bs-target="#painel-atividade"
+                    type="button" role="tab" aria-controls="painel-atividade" aria-selected="true">
+                <i class="fa-solid fa-list"></i> Atividade</button></li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="aba-diagrama" data-bs-toggle="tab" data-bs-target="#painel-diagrama"
+                    type="button" role="tab" aria-controls="painel-diagrama" aria-selected="false">
+                <i class="fa-solid fa-diagram-project"></i> Diagrama</button></li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="painel-atividade" role="tabpanel" aria-labelledby="aba-atividade">
+            <div data-island="Sessao" th:attr="data-props=${propsSessao}"><p role="status">Carregando atividade…</p></div>
+        </div>
+        <div class="tab-pane fade" id="painel-diagrama" role="tabpanel" aria-labelledby="aba-diagrama">
+            <div data-island="Mapa"
+                 th:attr="data-props=|{&quot;url&quot;:&quot;/sessoes/${sessao.publicId}/mapa/dados&quot;,&quot;stream&quot;:&quot;/sessoes/${sessao.publicId}/stream&quot;}|">
+                <p role="status">Carregando diagrama…</p></div>
+        </div>
+    </div>
 </main>
 </body>
 </html>

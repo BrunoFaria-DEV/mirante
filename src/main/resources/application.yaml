@@ -43,3 +43,28 @@ mirante:
       intervalo-segundos: 5
       importar-dias: 7               # na primeira leitura, ignora arquivos mais antigos que isso
       fonte: claude-code-local       # nome da fonte criada automaticamente para as transcrições
+  codex:
+    ativo: ${MIRANTE_CODEX:true}
+    diretorio: ${MIRANTE_CODEX_DIRETORIO:${user.home}/.codex/sessions}
+    intervalo-segundos: 5
+    importar-dias: 7
+    fonte: codex-local
+  processos:
+    ativo: ${MIRANTE_PROCESSOS:true}  # lê CPU/memória dos agentes em /proc (só Linux)
+    raiz: /proc
+    intervalo-segundos: 5
+    gravar-a-cada-segundos: 30
+    horas-de-retencao: 24
+  retomada:
+    ativo: ${MIRANTE_RETOMADA:true}        # sentinela: ao parar por cota, retoma quando ela voltar
+    executar: ${MIRANTE_RETOMADA_EXECUTAR:true}  # false = só agenda e registra (simulação)
+    intervalo-segundos: 30
+    margem-minutos: 10
+    max-tentativas: 3
+    ignorar-limites-com-mais-de-horas: 6   # paradas antigas (ex.: importadas) não são retomadas
+    manter-acordado: true                  # systemd-inhibit enquanto houver retomada aguardando
+    diretorio-saidas: ${user.home}/.local/state/mirante/retomadas
+    caminhos-extras: ${user.home}/.local/bin
+    instrucao: >-
+      A cota de uso acabou e já voltou. Confira o que já foi feito nesta sessão, termine a tarefa que estava
+      em andamento e rode os testes. No fim, resuma o que fez.

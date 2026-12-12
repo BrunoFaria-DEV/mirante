@@ -51,6 +51,15 @@ public class Sessao {
 
     private boolean arquivada;
 
+    @Column(name = "sessao_pai_id")
+    private Long sessaoPaiId;
+
+    @Column(name = "agente_pai_id")
+    private Long agentePaiId;
+
+    @Column(name = "retomada_ativa")
+    private boolean retomadaAtiva = true;
+
     @Column(name = "iniciada_em")
     private Instant iniciadaEm;
 
@@ -112,6 +121,22 @@ public class Sessao {
 
     public void arquivar(boolean arquivada) {
         this.arquivada = arquivada;
+    }
+
+    public void definirRetomada(boolean ativa) {
+        this.retomadaAtiva = ativa;
+    }
+
+    public Long getSessaoPaiId() {
+        return sessaoPaiId;
+    }
+
+    public Long getAgentePaiId() {
+        return agentePaiId;
+    }
+
+    public boolean isRetomadaAtiva() {
+        return retomadaAtiva;
     }
 
     public boolean encerrada() {

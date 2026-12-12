@@ -8,6 +8,7 @@ import br.com.mirante.monitoramento.domain.AgenteRepository;
 import br.com.mirante.monitoramento.domain.AtividadeRegistrada;
 import br.com.mirante.monitoramento.domain.EventoRepository;
 import br.com.mirante.monitoramento.domain.FrenteRepository;
+import br.com.mirante.monitoramento.domain.LimiteDeUsoAtingido;
 import br.com.mirante.monitoramento.domain.MaquinaDeStatus;
 import br.com.mirante.monitoramento.domain.Sessao;
 import br.com.mirante.monitoramento.domain.SessaoRepository;
@@ -78,12 +79,28 @@ class RegistrarEvento implements DestinoEventos {
         if (novo) {
             agente.aplicar(e.tipo(), e.ocorridoEm(), e.ferramenta(), e.resumo());
             sessao.registrarAtividade(e.ocorridoEm(), e.tipo());
+            if (e.tipo() == TipoEvento.LIMITE_USO) {
+                publicador.publishEvent(new LimiteDeUsoAtingido(
+                        sessao.getId(), sessao.getPublicId(), retomarEm(e), e.resumo(), e.ocorridoEm()));
+            }
         }
         List<Agente> todos = agentes.daSessao(sessao.getId());
         sessao.definirStatus(MaquinaDeStatus.daSessao(
                 sessao.encerrada(), todos.stream().map(Agente::getStatus).toList()));
         publicador.publishEvent(new AtividadeRegistrada(sessao.getPublicId()));
         return novo;
+    }
+
+    private static java.time.Instant retomarEm(EventoNormalizado e) {
+        Object valor = e.dados() == null ? null : e.dados().get("retomarEm");
+        if (valor == null) {
+            return null;
+        }
+        try {
+            return java.time.Instant.parse(valor.toString());
+        } catch (java.time.format.DateTimeParseException ex) {
+            return null;
+        }
     }
 
     private Sessao garantirSessao(long fonteId, EventoNormalizado e) {

@@ -109,7 +109,11 @@ public class Agente {
             return;
         }
         ultimaAtividadeEm = quando;
+        StatusAgente anterior = status;
         status = MaquinaDeStatus.proximo(status, evento, tipo);
+        if (anterior == StatusAgente.SEM_COTA && status == StatusAgente.SEM_COTA && evento != TipoEvento.LIMITE_USO) {
+            return; // mantém "Sem cota: ..." como atividade
+        }
         String texto = MaquinaDeStatus.atividade(evento, ferramenta, resumo);
         atividadeAtual = texto == null ? null : (texto.length() > 500 ? texto.substring(0, 499) + "…" : texto);
         if (status == StatusAgente.CONCLUIDO) {

@@ -59,6 +59,7 @@
                     <span th:case="'CRIACAO'">Criação</span>
                     <span th:case="'ALTERACAO'">Alteração</span>
                     <span th:case="'EXCLUSAO'">Exclusão</span>
+                    <span th:case="'EXECUCAO'">Execução</span>
                     <span th:case="*" th:text="${linha.acao}"></span>
                 </td>
                 <td th:text="${linha.ip ?: '—'}"></td>

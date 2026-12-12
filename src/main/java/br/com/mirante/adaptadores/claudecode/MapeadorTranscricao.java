@@ -172,10 +172,38 @@ public final class MapeadorTranscricao {
                     .build());
         }
         if (uuid != null && linha.path("isApiErrorMessage").asBoolean(false)) {
-            eventos.add(modelo(contexto.evento(linha, ERRO, "erro:" + uuid, quando), modelo)
-                    .resumo("Erro na API")
-                    .build());
+            String textoErro = textos(conteudo);
+            if (LimiteClaudeCode.ehLimite(texto(linha, "error"), textoErro)) {
+                Instant retomarEm = LimiteClaudeCode.retomarEm(textoErro, quando, java.time.ZoneId.systemDefault());
+                Map<String, Object> dados = new java.util.LinkedHashMap<>();
+                dados.put("limite", "claude");
+                if (retomarEm != null) {
+                    dados.put("retomarEm", retomarEm.toString());
+                }
+                eventos.add(modelo(contexto.evento(linha, LIMITE_USO, "limite:" + uuid, quando), modelo)
+                        .resumo(textoErro == null ? "Limite de uso atingido" : textoErro)
+                        .dados(dados)
+                        .build());
+            } else {
+                eventos.add(modelo(contexto.evento(linha, ERRO, "erro:" + uuid, quando), modelo)
+                        .resumo("Erro na API")
+                        .build());
+            }
         }
+    }
+
+    private static String textos(JsonNode conteudo) {
+        if (conteudo.isString()) {
+            return conteudo.asString();
+        }
+        StringBuilder sb = new StringBuilder();
+        for (JsonNode item : conteudo) {
+            String t = texto(item, "text");
+            if (t != null) {
+                sb.append(sb.isEmpty() ? "" : " ").append(t);
+            }
+        }
+        return sb.isEmpty() ? null : sb.toString();
     }
 
     private static Builder modelo(Builder evento, String modelo) {

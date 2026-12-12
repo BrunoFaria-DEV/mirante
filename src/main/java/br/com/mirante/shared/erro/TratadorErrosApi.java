@@ -35,6 +35,11 @@ public class TratadorErrosApi extends ResponseEntityExceptionHandler {
         return problema(HttpStatus.FORBIDDEN, "Acesso negado", e.getMessage());
     }
 
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    public ProblemDetail semPermissao(org.springframework.security.access.AccessDeniedException e) {
+        return problema(HttpStatus.FORBIDDEN, "Acesso negado", "Você não tem permissão para esta ação.");
+    }
+
     @ExceptionHandler(RegraNegocioException.class)
     public ProblemDetail regraNegocio(RegraNegocioException e) {
         return problema(HttpStatus.UNPROCESSABLE_CONTENT, "Regra de negócio", e.getMessage());

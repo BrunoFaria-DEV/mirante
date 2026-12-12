@@ -60,3 +60,39 @@ respondem 501. Na v2, o receptor deve usar `gen_ai.conversation.id` como sessão
 `gen_ai.agent.id` e `gen_ai.agent.name` como identificador e nome do agente. Spans `execute_tool`
 com `gen_ai.tool.name` devem gerar eventos de início e fim. Os atributos
 `gen_ai.usage.input_tokens` e `gen_ai.usage.output_tokens` devem alimentar os contadores.
+
+## Codex CLI
+
+`LeitorCodex` lê `~/.codex/sessions/AAAA/MM/DD/rollout-*.jsonl` de forma incremental e salva a posição em
+`posicoes_leitura`. `MapeadorCodex` traduz:
+
+| Linha do rollout | Evento |
+|---|---|
+| `session_meta` | `SESSAO_INICIO` (diretório, origem) |
+| `item_completed` / `UserMessage` | `PROMPT` (o primeiro vira título) |
+| `item_completed` / `AgentMessage` | `MENSAGEM` |
+| `item_completed` / `CommandExecution` | `FERRAMENTA_INICIO` + `FERRAMENTA_FIM` (`shell`, código de saída) |
+| `token_count` | tokens (incremento) e **limites de uso** (`rate_limits.primary/secondary`) |
+| `task_complete` com `usage_limit_exceeded` | `LIMITE_USO`, com `dados.retomarEm` tirado de "try again at 6:05 PM" |
+| `task_complete` sem erro | `OCIOSO` |
+
+## Limite de uso e retomada
+
+Qualquer adaptador sinaliza parada por cota com o tipo `LIMITE_USO` e, se souber, `dados.retomarEm` em
+ISO 8601. O agente fica **Sem cota**, e só sai desse estado quando volta a trabalhar (prompt ou comando novo).
+A sessão fica **Aguardando cota**. O módulo `retomada` agenda a continuação. Para a sua ferramenta ser retomada,
+implemente:
+
+- `processos.domain.ReconhecedorDeAgente`: reconhece o processo da ferramenta pela linha de comando e, se
+  possível, o id da sessão. Serve para medir CPU/memória, ligar sessões entre ferramentas e não retomar algo
+  que ainda está aberto.
+- `retomada.domain.ComandoDeRetomada`: executável e argumentos fixos para continuar a sessão.
+
+## Caixinhas do Mapa
+
+Uma caixinha é desenhada sobre a linha que chega num agente. Para criar uma:
+
+1. Implemente `mapa.app.CaixaDoMapa` como `@Component`. `montar(alvo)` devolve os dados ou vazio, se a
+   caixinha não se aplica àquele agente.
+2. Crie o componente Svelte em `frontend/src/islands/caixas/` e registre-o em `caixas/index.js` com o mesmo
+   `tipo()`. Sem registro, os dados aparecem numa caixinha genérica.

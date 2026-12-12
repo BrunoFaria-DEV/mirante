@@ -16,5 +16,7 @@ public enum TipoEvento {
     SUBAGENTE_INICIO,
     SUBAGENTE_FIM,
     ERRO,
+    /** Parou por limite de uso; {@code dados.retomarEm} (ISO-8601) diz quando a cota volta, se a ferramenta informar. */
+    LIMITE_USO,
     METADADOS
 }

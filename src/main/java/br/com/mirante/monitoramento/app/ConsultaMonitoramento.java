@@ -72,7 +72,7 @@ public class ConsultaMonitoramento {
     }
 
     public Painel painel() {
-        var recentes = sessoes.doPainel(Instant.now().minus(Duration.ofHours(24)), TarefasPeriodicas.VIVAS);
+        var recentes = sessoes.doPainel(Instant.now().minus(Duration.ofHours(24)), TarefasPeriodicas.NO_PAINEL);
         var ids = recentes.stream().map(Sessao::getId).toList();
         var porSessao = ids.isEmpty()
                 ? Map.<Long, List<Agente>>of()

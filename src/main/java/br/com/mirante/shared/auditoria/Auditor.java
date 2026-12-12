@@ -48,6 +48,11 @@ public class Auditor {
         }
     }
 
+    /** Registra a execução de um comando local (o que rodou e o resultado). */
+    public void execucao(String entidade, Long id, Map<String, Object> dados) {
+        eventos.publishEvent(new RegistroAuditoria(entidade, id, AcaoAuditoria.EXECUCAO, dados));
+    }
+
     private void publicar(Auditavel e, AcaoAuditoria acao, Map<String, Object> dados) {
         eventos.publishEvent(new RegistroAuditoria(e.entidadeAuditoria(), e.getId(), acao, dados));
     }

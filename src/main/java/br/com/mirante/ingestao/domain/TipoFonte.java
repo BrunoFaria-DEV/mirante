@@ -2,6 +2,7 @@ package br.com.mirante.ingestao.domain;
 
 public enum TipoFonte {
     CLAUDE_CODE("Claude Code"),
+    CODEX("Codex CLI"),
     OTEL("OpenTelemetry"),
     GENERICO("Genérico (JSON)");
 

@@ -22,6 +22,9 @@ class TarefasPeriodicas {
     private static final Logger log = LoggerFactory.getLogger(TarefasPeriodicas.class);
     static final EnumSet<StatusSessao> VIVAS =
             EnumSet.of(StatusSessao.ATIVA, StatusSessao.AGUARDANDO, StatusSessao.OCIOSA);
+    /** Aparecem no painel mesmo sem atividade recente (aguardando cota não vira inativa). */
+    static final EnumSet<StatusSessao> NO_PAINEL =
+            EnumSet.of(StatusSessao.ATIVA, StatusSessao.AGUARDANDO, StatusSessao.OCIOSA, StatusSessao.AGUARDANDO_COTA);
 
     private final SessaoRepository sessoes;
     private final EventoRepository eventos;
